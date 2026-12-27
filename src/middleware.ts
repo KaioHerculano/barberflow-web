@@ -1,7 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { sanitizeNextPath } from "@/features/auth/lib/redirect";
 import { ACCESS_COOKIE_NAME } from "@/shared/auth/cookies";
 
 const PROTECTED_EXACT_OR_PREFIX = ["/profile", "/loyalty", "/payments/"];
+const GUEST_ONLY_PATHS = new Set([
+  "/login",
+  "/register/customer",
+  "/register/owner",
+]);
 
 function isProtectedPath(pathname: string): boolean {
   if (
@@ -16,13 +22,18 @@ function isProtectedPath(pathname: string): boolean {
 }
 
 export function middleware(request: NextRequest) {
-  const { pathname, search } = request.nextUrl;
-  if (!isProtectedPath(pathname)) {
-    return NextResponse.next();
+  const { pathname, search, searchParams } = request.nextUrl;
+  const accessCookie = request.cookies.get(ACCESS_COOKIE_NAME)?.value;
+
+  if (GUEST_ONLY_PATHS.has(pathname) && accessCookie) {
+    const destination =
+      pathname === "/login"
+        ? sanitizeNextPath(searchParams.get("next"), "/profile")
+        : "/profile";
+    return NextResponse.redirect(new URL(destination, request.url));
   }
 
-  const accessCookie = request.cookies.get(ACCESS_COOKIE_NAME)?.value;
-  if (accessCookie) {
+  if (!isProtectedPath(pathname) || accessCookie) {
     return NextResponse.next();
   }
 
