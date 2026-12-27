@@ -6,6 +6,7 @@ import { AppHeader } from "@/features/auth/components/app-header";
 import { PasswordResetConfirmForm } from "@/features/auth/components/password-reset-confirm-form";
 import { PasswordResetForm } from "@/features/auth/components/password-reset-form";
 import { ProfileForm } from "@/features/auth/components/profile-form";
+import { MarketingAuthActions } from "@/features/marketing/components/marketing-auth-actions";
 
 const mockPush = vi.fn();
 const mockRefresh = vi.fn();
@@ -62,6 +63,15 @@ const fill = (label: RegExp, value: string) =>
 beforeEach(() => {
   mockPush.mockReset();
   mockRefresh.mockReset();
+  Object.defineProperty(window, "matchMedia", {
+    writable: true,
+    value: vi.fn().mockImplementation((query: string) => ({
+      matches: false,
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })),
+  });
 });
 afterEach(() => vi.restoreAllMocks());
 
@@ -162,6 +172,42 @@ describe("Password recovery, profile and AppHeader journeys", () => {
       }),
     );
 
+    fireEvent.click(screen.getByRole("button", { name: /Sair/i }));
+    await waitFor(() => expect(mockPush).toHaveBeenCalledWith("/login"));
+  });
+
+  it("shows Login/Criar Barbearia when anonymous and user/Sair when authenticated in MarketingAuthActions", async () => {
+    mockFetchRoutes({
+      "GET /api/auth/session": () =>
+        jsonRes({ authenticated: false, user: null }),
+    });
+    const { unmount } = renderWithQuery(<MarketingAuthActions />);
+    expect(await screen.findByRole("link", { name: /Login/i })).toHaveAttribute(
+      "href",
+      "/login",
+    );
+    expect(
+      screen.getByRole("link", { name: /Criar Barbearia/i }),
+    ).toHaveAttribute("href", "/register/owner");
+    unmount();
+
+    mockFetchRoutes({
+      "GET /api/auth/session": () =>
+        jsonRes({
+          authenticated: true,
+          user: {
+            id: "u-1",
+            email: "c@f.com",
+            full_name: "Carlos Mendes",
+            phone: null,
+          },
+        }),
+      "POST /api/auth/logout": () => jsonRes({ authenticated: false }),
+    });
+    renderWithQuery(<MarketingAuthActions />);
+    expect(
+      await screen.findByRole("link", { name: /Carlos Mendes/i }),
+    ).toHaveAttribute("href", "/profile");
     fireEvent.click(screen.getByRole("button", { name: /Sair/i }));
     await waitFor(() => expect(mockPush).toHaveBeenCalledWith("/login"));
   });

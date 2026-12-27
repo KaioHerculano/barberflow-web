@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MagneticButton } from "@/features/marketing/motion";
+import { MarketingAuthActions } from "@/features/marketing/components/marketing-auth-actions";
 import { BrandMark } from "@/shared/ui/brand-mark";
 
 export function MarketingHeader() {
@@ -43,17 +43,7 @@ export function MarketingHeader() {
           </a>
         </nav>
 
-        <div className="flex items-center gap-3">
-          <MagneticButton href="/register/owner">
-            <span>Criar Barbearia</span>
-          </MagneticButton>
-          <Link
-            href="/login"
-            className="text-muted-foreground hover:text-foreground hidden min-h-11 items-center px-3 text-sm font-medium transition-colors sm:inline-flex"
-          >
-            Login
-          </Link>
-        </div>
+        <MarketingAuthActions />
       </div>
     </header>
   );
