@@ -59,10 +59,13 @@ function extractSafeFieldKeys(status: number, body: unknown): FieldErrors {
 
   let source: Record<string, unknown>;
   if ("error" in body && isRecord(body.error)) {
-    if (!isRecord(body.error.details)) {
+    if (isRecord(body.error.details)) {
+      source = body.error.details;
+    } else if (isRecord(body.error.fieldErrors)) {
+      source = body.error.fieldErrors;
+    } else {
       return {};
     }
-    source = body.error.details;
   } else {
     source = body;
   }

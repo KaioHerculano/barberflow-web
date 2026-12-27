@@ -16,10 +16,16 @@ const csrfMiddleware: Middleware = {
   },
 };
 
-export function createApiClient(baseUrl = "/api/proxy") {
+export function createApiClient(baseUrl?: string) {
+  const resolvedBaseUrl =
+    baseUrl ??
+    (typeof window !== "undefined"
+      ? `${window.location.origin}/api/proxy`
+      : "/api/proxy");
   const client = createClient<paths>({
-    baseUrl,
+    baseUrl: resolvedBaseUrl,
     credentials: "same-origin",
+    fetch: (input) => globalThis.fetch(input),
   });
   client.use(csrfMiddleware);
   return client;

@@ -54,7 +54,7 @@ export function MarketingFooter() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link
-                  href="/auth/register"
+                  href="/register/owner"
                   className="text-primary hover:text-primary/80 font-medium transition-colors"
                 >
                   Criar Barbearia
@@ -62,7 +62,7 @@ export function MarketingFooter() {
               </li>
               <li>
                 <Link
-                  href="/auth/login"
+                  href="/login"
                   className="text-muted-foreground hover:text-foreground transition-colors"
                 >
                   Entrar na Conta
