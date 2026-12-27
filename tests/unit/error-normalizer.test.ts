@@ -101,4 +101,21 @@ describe("normalizeApiError", () => {
     });
     expect(Object.keys(errProto.fieldErrors)).toEqual(["email"]);
   });
+
+  it("extracts safe field keys from BFF error.fieldErrors envelope", () => {
+    const err = normalizeApiError(400, {
+      error: {
+        code: "validation_error",
+        message: "Verifique os dados informados e tente novamente.",
+        fieldErrors: {
+          email: "Verifique o valor informado neste campo.",
+          company_slug: "Verifique o valor informado neste campo.",
+        },
+      },
+    });
+    expect(err.fieldErrors).toEqual({
+      email: "Verifique o valor informado neste campo.",
+      company_slug: "Verifique o valor informado neste campo.",
+    });
+  });
 });

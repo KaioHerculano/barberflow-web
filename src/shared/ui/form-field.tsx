@@ -5,10 +5,10 @@ import { Label } from "@/shared/ui/label";
 interface FormFieldProps {
   readonly id: string;
   readonly label: string;
-  readonly hint?: string;
-  readonly error?: string;
-  readonly required?: boolean;
-  readonly className?: string;
+  readonly hint?: string | undefined;
+  readonly error?: string | undefined;
+  readonly required?: boolean | undefined;
+  readonly className?: string | undefined;
   readonly children: (ariaProps: {
     readonly id: string;
     readonly "aria-invalid": boolean;
@@ -25,7 +25,7 @@ export function FormField({
   className,
   children,
 }: FormFieldProps) {
-  const hintId = hint ? `${id}-hint` : undefined;
+  const hintId = hint && !error ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
 
