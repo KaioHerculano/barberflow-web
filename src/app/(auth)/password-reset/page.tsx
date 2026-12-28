@@ -4,7 +4,7 @@ import { AuthShell } from "@/features/auth/components/auth-shell";
 import { PasswordResetForm } from "@/features/auth/components/password-reset-form";
 
 export const metadata: Metadata = {
-  title: "Recuperar Senha | Fenix BarberShop",
+  title: "Recuperar Senha | BarberFlow",
 };
 
 export default function PasswordResetPage() {

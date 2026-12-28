@@ -29,12 +29,12 @@ const STAGE_ASSETS: Record<
   fidelidade: {
     modelSrc: "/models/scrollytelling/fidelidade.glb",
     fallbackSrc: "/images/scrollytelling/fidelidade.jpg",
-    alt: "Cartão metálico 3D Fenix Club com selos de fidelidade em cobre",
+    alt: "Cartão metálico 3D BarberFlow Club com selos de fidelidade em cobre",
   },
   equipe: {
     modelSrc: "/models/scrollytelling/equipe.glb",
     fallbackSrc: "/images/scrollytelling/equipe.jpg",
-    alt: "Crachá escultórico 3D de equipe com emblema Fenix BarberShop",
+    alt: "Crachá escultórico 3D de equipe com emblema BarberFlow",
   },
 };
 

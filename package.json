@@ -1,5 +1,5 @@
 {
-  "name": "fenix-barbershop-web",
+  "name": "barberflow-web",
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@12.15.0",
@@ -20,7 +20,7 @@
     "test:e2e": "playwright test",
     "openapi:generate": "openapi-typescript ./openapi/schema.json -o ./src/generated/openapi.d.ts",
     "openapi:sync": "curl -fsSL -H 'Accept: application/json' 'http://127.0.0.1:8000/api/schema/?format=json' -o openapi/schema.json && pnpm openapi:generate",
-    "openapi:check": "openapi-typescript ./openapi/schema.json -o /tmp/fenix-openapi-check.d.ts && diff -u ./src/generated/openapi.d.ts /tmp/fenix-openapi-check.d.ts && rm -f /tmp/fenix-openapi-check.d.ts"
+    "openapi:check": "openapi-typescript ./openapi/schema.json -o /tmp/barberflow-openapi-check.d.ts && diff -u ./src/generated/openapi.d.ts /tmp/barberflow-openapi-check.d.ts && rm -f /tmp/barberflow-openapi-check.d.ts"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",

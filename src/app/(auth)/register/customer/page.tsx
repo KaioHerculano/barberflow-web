@@ -4,7 +4,7 @@ import { AuthShell } from "@/features/auth/components/auth-shell";
 import { CustomerRegisterForm } from "@/features/auth/components/customer-register-form";
 
 export const metadata: Metadata = {
-  title: "Cadastro de Cliente | Fenix BarberShop",
+  title: "Cadastro de Cliente | BarberFlow",
 };
 
 export default function CustomerRegisterPage() {

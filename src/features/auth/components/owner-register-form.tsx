@@ -119,7 +119,7 @@ export function OwnerRegisterForm() {
       <AuthTextField
         id="owner-company-name"
         label="Nome da barbearia"
-        placeholder="Barbearia Fênix"
+        placeholder="BarberFlow Studio"
         error={errors.company_name?.message}
         required
         registration={companyNameReg}
@@ -127,8 +127,8 @@ export function OwnerRegisterForm() {
       <AuthTextField
         id="owner-company-slug"
         label="Identificador na URL (slug)"
-        hint="Ex.: fenix-barber. Usado no link público de agendamento."
-        placeholder="barbearia-fenix"
+        hint="Ex.: barberflow-studio. Usado no link público de agendamento."
+        placeholder="barberflow-studio"
         className="font-mono text-xs"
         error={errors.company_slug?.message}
         required

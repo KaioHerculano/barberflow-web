@@ -1,6 +1,6 @@
-# Fenix BarberShop Web
+# BarberFlow Web
 
-Frontend web da plataforma Fenix BarberShop.
+Frontend web da plataforma BarberFlow.
 
 Este repositório será responsável pela interface dos clientes, barbeiros e proprietários de barbearias, consumindo a API existente em [`fenix-barbershop-api`](https://github.com/KaioHerculano/fenix-barbershop-api).
 
@@ -30,4 +30,4 @@ O setup do projeto e o plano de implementação serão definidos antes da criaç
 ## Repositórios relacionados
 
 - API: [KaioHerculano/fenix-barbershop-api](https://github.com/KaioHerculano/fenix-barbershop-api)
-- Frontend: [KaioHerculano/fenix-barbershop-web](https://github.com/KaioHerculano/fenix-barbershop-web)
+- Frontend: [KaioHerculano/barberflow-web](https://github.com/KaioHerculano/barberflow-web)
