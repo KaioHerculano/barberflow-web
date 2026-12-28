@@ -1,4 +1,4 @@
-const INTERNAL_BASE_URL = "http://fenix.local";
+const INTERNAL_BASE_URL = "http://barberflow.local";
 
 export function sanitizeNextPath(
   rawNext: string | null | undefined,

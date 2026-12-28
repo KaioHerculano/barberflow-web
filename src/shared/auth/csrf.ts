@@ -1,4 +1,4 @@
-export const CSRF_HEADER_NAME = "x-fenix-csrf";
+export const CSRF_HEADER_NAME = "x-barberflow-csrf";
 export const CSRF_HEADER_VALUE = "1";
 
 const MUTATING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);

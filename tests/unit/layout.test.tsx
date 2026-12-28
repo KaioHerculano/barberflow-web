@@ -33,22 +33,20 @@ describe("RootLayout metadata configuration", () => {
   });
 
   it("resolves metadataBase and preserves metadata and editorial viewport", async () => {
-    process.env.NEXT_PUBLIC_APP_URL = "https://fenixbarbershop.com.br";
+    process.env.NEXT_PUBLIC_APP_URL = "https://barberflow.com.br";
     const { metadata, viewport } = await import("@/app/layout");
 
     expect(metadata.metadataBase).toBeInstanceOf(URL);
-    expect(metadata.metadataBase?.origin).toBe(
-      "https://fenixbarbershop.com.br",
-    );
-    expect(metadata.applicationName).toBe("Fenix BarberShop");
+    expect(metadata.metadataBase?.origin).toBe("https://barberflow.com.br");
+    expect(metadata.applicationName).toBe("BarberFlow");
     expect(metadata.title).toEqual({
-      default: "Fenix BarberShop — Plataforma de Agendamento e Gestão",
-      template: "%s | Fenix BarberShop",
+      default: "BarberFlow — Plataforma de Agendamento e Gestão",
+      template: "%s | BarberFlow",
     });
     expect(metadata.openGraph).toMatchObject({
       type: "website",
       locale: "pt_BR",
-      siteName: "Fenix BarberShop",
+      siteName: "BarberFlow",
     });
     expect(viewport).toMatchObject({
       themeColor: "#0E0E10",

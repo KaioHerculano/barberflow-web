@@ -1,7 +1,7 @@
 import type { NextRequest, NextResponse } from "next/server";
 
-export const ACCESS_COOKIE_NAME = "fenix_access_token";
-export const REFRESH_COOKIE_NAME = "fenix_refresh_token";
+export const ACCESS_COOKIE_NAME = "barberflow_access_token";
+export const REFRESH_COOKIE_NAME = "barberflow_refresh_token";
 
 export const ACCESS_COOKIE_MAX_AGE_SECONDS = 3600;
 export const REFRESH_COOKIE_MAX_AGE_SECONDS = 86400;
