@@ -20,7 +20,7 @@ export function MarketingFooter() {
             >
               <BrandMark />
               <span className="font-display text-foreground text-sm font-bold tracking-wider uppercase">
-                Fenix BarberShop
+                BarberFlow
               </span>
             </Link>
             <p className="text-muted-foreground mt-4 max-w-sm text-sm leading-relaxed">
@@ -73,7 +73,7 @@ export function MarketingFooter() {
         </div>
 
         <div className="border-border text-muted-foreground mt-12 flex flex-col gap-3 border-t pt-6 font-mono text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Fenix BarberShop. Todos os direitos reservados.</p>
+          <p>© 2026 BarberFlow. Todos os direitos reservados.</p>
           <p>Agendamento 24h · Pix Instantâneo</p>
         </div>
       </div>

@@ -75,7 +75,7 @@ describe("Auth user journeys", () => {
     let body: unknown = null;
     mockFetchRoutes({
       "POST /api/auth/login": async (req) => {
-        csrf = req.headers.get("x-fenix-csrf");
+        csrf = req.headers.get("x-barberflow-csrf");
         body = await req.json();
         return jsonRes({ authenticated: true });
       },

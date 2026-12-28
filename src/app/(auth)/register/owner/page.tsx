@@ -4,7 +4,7 @@ import { AuthShell } from "@/features/auth/components/auth-shell";
 import { OwnerRegisterForm } from "@/features/auth/components/owner-register-form";
 
 export const metadata: Metadata = {
-  title: "Criar Barbearia | Fenix BarberShop",
+  title: "Criar Barbearia | BarberFlow",
 };
 
 export default function OwnerRegisterPage() {

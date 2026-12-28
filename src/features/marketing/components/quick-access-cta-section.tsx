@@ -56,7 +56,7 @@ export function QuickAccessCtaSection() {
           >
             <div className="border-border bg-surface focus-within:border-primary flex flex-1 items-center rounded-md border px-4">
               <span className="text-muted-foreground mr-1 font-mono text-xs">
-                fenix.app/
+                barberflow.app/
               </span>
               <input
                 type="text"

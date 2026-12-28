@@ -5,7 +5,7 @@ import { LoginForm } from "@/features/auth/components/login-form";
 import { sanitizeNextPath } from "@/features/auth/lib/redirect";
 
 export const metadata: Metadata = {
-  title: "Entrar | Fenix BarberShop",
+  title: "Entrar | BarberFlow",
 };
 
 interface LoginPageProps {

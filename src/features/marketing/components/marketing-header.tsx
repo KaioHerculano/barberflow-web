@@ -9,7 +9,7 @@ export function MarketingHeader() {
         <Link href="/" className="group flex items-center gap-3">
           <BrandMark />
           <span className="font-display text-foreground text-base font-bold tracking-tight">
-            FENIX BARBERSHOP
+            BARBERFLOW
           </span>
         </Link>
 

@@ -20,7 +20,7 @@ export function AppHeader() {
           className="group inline-flex min-h-11 items-center gap-2.5 text-sm font-semibold tracking-wider uppercase"
         >
           <BrandMark />
-          <span className="font-display text-foreground">FENIX BARBERSHOP</span>
+          <span className="font-display text-foreground">BARBERFLOW</span>
         </Link>
 
         <nav

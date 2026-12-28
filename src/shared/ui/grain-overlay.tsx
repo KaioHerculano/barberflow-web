@@ -5,7 +5,7 @@ export function GrainOverlay() {
       data-testid="grain-overlay"
       className="pointer-events-none fixed inset-0 z-50 h-full w-full opacity-[0.035] mix-blend-overlay"
     >
-      <filter id="fenix-grain">
+      <filter id="barberflow-grain">
         <feTurbulence
           type="fractalNoise"
           baseFrequency="0.8"
@@ -13,7 +13,7 @@ export function GrainOverlay() {
           stitchTiles="stitch"
         />
       </filter>
-      <rect width="100%" height="100%" filter="url(#fenix-grain)" />
+      <rect width="100%" height="100%" filter="url(#barberflow-grain)" />
     </svg>
   );
 }

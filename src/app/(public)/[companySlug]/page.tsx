@@ -11,7 +11,7 @@ export async function generateMetadata({
 }: CompanyPageProps): Promise<Metadata> {
   const { companySlug } = await params;
   return {
-    title: `${formatCompanySlugTitle(companySlug)} | Fenix BarberShop`,
+    title: `${formatCompanySlugTitle(companySlug)} | BarberFlow`,
   };
 }
 

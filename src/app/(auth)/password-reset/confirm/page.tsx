@@ -4,7 +4,7 @@ import { AuthShell } from "@/features/auth/components/auth-shell";
 import { PasswordResetConfirmForm } from "@/features/auth/components/password-reset-confirm-form";
 
 export const metadata: Metadata = {
-  title: "Redefinir Senha | Fenix BarberShop",
+  title: "Redefinir Senha | BarberFlow",
 };
 
 interface PasswordResetConfirmPageProps {

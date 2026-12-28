@@ -11,17 +11,17 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: resolveMetadataBase(),
   title: {
-    default: "Fenix BarberShop — Plataforma de Agendamento e Gestão",
-    template: "%s | Fenix BarberShop",
+    default: "BarberFlow — Plataforma de Agendamento e Gestão",
+    template: "%s | BarberFlow",
   },
   description:
-    "Plataforma multi-tenant da Fenix BarberShop para agendamento online, gestão de equipe, pagamentos Pix e programa de fidelidade.",
-  applicationName: "Fenix BarberShop",
+    "Plataforma multi-tenant da BarberFlow para agendamento online, gestão de equipe, pagamentos Pix e programa de fidelidade.",
+  applicationName: "BarberFlow",
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    siteName: "Fenix BarberShop",
-    title: "Fenix BarberShop — Plataforma de Agendamento e Gestão",
+    siteName: "BarberFlow",
+    title: "BarberFlow — Plataforma de Agendamento e Gestão",
     description:
       "Agendamento online, gestão de equipe, pagamentos Pix e fidelidade para barbearias modernas.",
   },
