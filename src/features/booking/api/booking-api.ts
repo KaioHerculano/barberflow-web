@@ -28,21 +28,16 @@ export function fetchAvailability({
   );
 }
 
-export async function createAppointment(
+export function createAppointment(
   companySlug: string,
   body: AppointmentCreateInput,
 ): Promise<AppointmentItem> {
-  const result = await unwrapApiResult(
+  return unwrapApiResult(
     apiClient.POST("/api/v1/companies/{company_slug}/appointments/", {
       params: { path: { company_slug: companySlug } },
       body,
     }),
   );
-  const created = Array.isArray(result) ? result[0] : result;
-  if (!created) {
-    throw new Error("Não foi possível confirmar o agendamento.");
-  }
-  return created;
 }
 
 export function buildBookingReturnPath(
