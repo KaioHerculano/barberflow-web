@@ -32,8 +32,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Perfil do usuario autenticado
-         * @description Retorna ou atualiza dados basicos do usuario autenticado.
+         * Obter perfil do usuario autenticado
+         * @description Retorna os dados basicos do usuario autenticado.
          */
         get: operations["v1_accounts_me_retrieve"];
         put?: never;
@@ -42,8 +42,8 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Perfil do usuario autenticado
-         * @description Retorna ou atualiza dados basicos do usuario autenticado.
+         * Atualizar perfil do usuario autenticado
+         * @description Atualiza os dados basicos do usuario autenticado.
          */
         patch: operations["v1_accounts_me_partial_update"];
         trace?: never;
@@ -156,14 +156,14 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Listar ou criar meus agendamentos
-         * @description Lista agendamentos do usuario autenticado ou cria um novo agendamento confirmado.
+         * Listar meus agendamentos
+         * @description Lista os agendamentos do usuario autenticado na barbearia informada.
          */
         get: operations["v1_companies_appointments_list"];
         put?: never;
         /**
-         * Listar ou criar meus agendamentos
-         * @description Lista agendamentos do usuario autenticado ou cria um novo agendamento confirmado.
+         * Criar agendamento
+         * @description Cria um novo agendamento com status pendente aplicando as regras de disponibilidade.
          */
         post: operations["v1_companies_appointments_create"];
         delete?: never;
@@ -823,13 +823,15 @@ export interface components {
          */
         PaymentMethodEnum: "pix";
         /**
-         * @description * `pending` - Pending
+         * @description * `initiated` - Initiated
+         *     * `pending` - Pending
          *     * `paid` - Paid
          *     * `failed` - Failed
          *     * `cancelled` - Cancelled
+         *     * `expired` - Expired
          * @enum {string}
          */
-        PaymentStatusEnum: "pending" | "paid" | "failed" | "cancelled";
+        PaymentStatusEnum: "initiated" | "pending" | "paid" | "failed" | "cancelled" | "expired";
         PaymentWebhook: {
             id?: string;
             type?: string;
@@ -1005,15 +1007,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UserMe"];
-                };
-            };
-            /** @description Erros de validacao na atualizacao. */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
             /** @description Usuario nao autenticado. */
@@ -1288,23 +1281,6 @@ export interface operations {
                     "application/json": components["schemas"]["Appointment"][];
                 };
             };
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Appointment"];
-                };
-            };
-            /** @description Dados invalidos ou conflito de horario. */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
             /** @description Usuario nao autenticado. */
             401: {
                 headers: {
@@ -1314,7 +1290,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Empresa, barbeiro ou servico nao encontrado. */
+            /** @description Empresa nao encontrada. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -1343,14 +1319,6 @@ export interface operations {
             };
         };
         responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Appointment"][];
-                };
-            };
             201: {
                 headers: {
                     [name: string]: unknown;
@@ -1359,7 +1327,7 @@ export interface operations {
                     "application/json": components["schemas"]["Appointment"];
                 };
             };
-            /** @description Dados invalidos ou conflito de horario. */
+            /** @description Dados invalidos ou horario fora das regras de agendamento. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -1379,6 +1347,15 @@ export interface operations {
             };
             /** @description Empresa, barbeiro ou servico nao encontrado. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflito de horario: horario indisponivel para este barbeiro. */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1581,7 +1558,7 @@ export interface operations {
                     "application/json": components["schemas"]["Appointment"];
                 };
             };
-            /** @description Reagendamento invalido ou horario indisponivel. */
+            /** @description Reagendamento invalido para o status ou dados informados. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -1601,6 +1578,15 @@ export interface operations {
             };
             /** @description Agendamento nao encontrado. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflito de horario: horario indisponivel para este barbeiro. */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2236,6 +2222,24 @@ export interface operations {
             };
             /** @description Agendamento nao encontrado. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Pagamento ja em processamento para este agendamento. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Falha temporaria ao comunicar com o gateway de pagamento. */
+            502: {
                 headers: {
                     [name: string]: unknown;
                 };

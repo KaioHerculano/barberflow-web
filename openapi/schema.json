@@ -1,9 +1,9 @@
 {
     "openapi": "3.0.3",
     "info": {
-        "title": "Fênix BarberShop API",
+        "title": "BarberFlow API",
         "version": "0.2.0",
-        "description": "API do sistema de gestão da Fênix BarberShop."
+        "description": "API do sistema de gestão para barbearias BarberFlow."
     },
     "paths": {
         "/api/v1/accounts/login/": {
@@ -77,8 +77,8 @@
         "/api/v1/accounts/me/": {
             "get": {
                 "operationId": "v1_accounts_me_retrieve",
-                "description": "Retorna ou atualiza dados basicos do usuario autenticado.",
-                "summary": "Perfil do usuario autenticado",
+                "description": "Retorna os dados basicos do usuario autenticado.",
+                "summary": "Obter perfil do usuario autenticado",
                 "tags": [
                     "Cadastro"
                 ],
@@ -98,16 +98,6 @@
                         },
                         "description": ""
                     },
-                    "400": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        },
-                        "description": "Erros de validacao na atualizacao."
-                    },
                     "401": {
                         "content": {
                             "application/json": {
@@ -122,8 +112,8 @@
             },
             "patch": {
                 "operationId": "v1_accounts_me_partial_update",
-                "description": "Retorna ou atualiza dados basicos do usuario autenticado.",
-                "summary": "Perfil do usuario autenticado",
+                "description": "Atualiza os dados basicos do usuario autenticado.",
+                "summary": "Atualizar perfil do usuario autenticado",
                 "tags": [
                     "Cadastro"
                 ],
@@ -345,7 +335,7 @@
                             "examples": {
                                 "Cliente": {
                                     "value": {
-                                        "full_name": "Cliente Fenix",
+                                        "full_name": "Cliente BarberFlow",
                                         "email": "cliente@example.com",
                                         "phone": "65999999999",
                                         "password": "StrongPass123!",
@@ -429,9 +419,9 @@
                             "examples": {
                                 "Owner": {
                                     "value": {
-                                        "company_name": "Fenix BarberShop",
-                                        "company_slug": "fenix-barbershop",
-                                        "full_name": "Owner Fenix",
+                                        "company_name": "BarberFlow Centro",
+                                        "company_slug": "barberflow-centro",
+                                        "full_name": "Owner BarberFlow",
                                         "email": "owner@example.com",
                                         "password": "StrongPass123!"
                                     }
@@ -563,8 +553,8 @@
         "/api/v1/companies/{company_slug}/appointments/": {
             "get": {
                 "operationId": "v1_companies_appointments_list",
-                "description": "Lista agendamentos do usuario autenticado ou cria um novo agendamento confirmado.",
-                "summary": "Listar ou criar meus agendamentos",
+                "description": "Lista os agendamentos do usuario autenticado na barbearia informada.",
+                "summary": "Listar meus agendamentos",
                 "parameters": [
                     {
                         "in": "path",
@@ -598,26 +588,6 @@
                         },
                         "description": ""
                     },
-                    "201": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Appointment"
-                                }
-                            }
-                        },
-                        "description": ""
-                    },
-                    "400": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        },
-                        "description": "Dados invalidos ou conflito de horario."
-                    },
                     "401": {
                         "content": {
                             "application/json": {
@@ -636,14 +606,14 @@
                                 }
                             }
                         },
-                        "description": "Empresa, barbeiro ou servico nao encontrado."
+                        "description": "Empresa nao encontrada."
                     }
                 }
             },
             "post": {
                 "operationId": "v1_companies_appointments_create",
-                "description": "Lista agendamentos do usuario autenticado ou cria um novo agendamento confirmado.",
-                "summary": "Listar ou criar meus agendamentos",
+                "description": "Cria um novo agendamento com status pendente aplicando as regras de disponibilidade.",
+                "summary": "Criar agendamento",
                 "parameters": [
                     {
                         "in": "path",
@@ -696,19 +666,6 @@
                     }
                 ],
                 "responses": {
-                    "200": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "array",
-                                    "items": {
-                                        "$ref": "#/components/schemas/Appointment"
-                                    }
-                                }
-                            }
-                        },
-                        "description": ""
-                    },
                     "201": {
                         "content": {
                             "application/json": {
@@ -727,7 +684,7 @@
                                 }
                             }
                         },
-                        "description": "Dados invalidos ou conflito de horario."
+                        "description": "Dados invalidos ou horario fora das regras de agendamento."
                     },
                     "401": {
                         "content": {
@@ -748,6 +705,16 @@
                             }
                         },
                         "description": "Empresa, barbeiro ou servico nao encontrado."
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Conflito de horario: horario indisponivel para este barbeiro."
                     }
                 }
             }
@@ -762,7 +729,8 @@
                         "in": "path",
                         "name": "appointment_id",
                         "schema": {
-                            "type": "string"
+                            "type": "string",
+                            "format": "uuid"
                         },
                         "description": "Identificador do agendamento.",
                         "required": true
@@ -829,7 +797,8 @@
                         "in": "path",
                         "name": "appointment_id",
                         "schema": {
-                            "type": "string"
+                            "type": "string",
+                            "format": "uuid"
                         },
                         "description": "Identificador do agendamento.",
                         "required": true
@@ -925,7 +894,8 @@
                         "in": "path",
                         "name": "appointment_id",
                         "schema": {
-                            "type": "string"
+                            "type": "string",
+                            "format": "uuid"
                         },
                         "description": "Identificador do agendamento.",
                         "required": true
@@ -1031,7 +1001,8 @@
                         "in": "path",
                         "name": "appointment_id",
                         "schema": {
-                            "type": "string"
+                            "type": "string",
+                            "format": "uuid"
                         },
                         "description": "Identificador do agendamento.",
                         "required": true
@@ -1100,7 +1071,7 @@
                                 }
                             }
                         },
-                        "description": "Reagendamento invalido ou horario indisponivel."
+                        "description": "Reagendamento invalido para o status ou dados informados."
                     },
                     "401": {
                         "content": {
@@ -1121,6 +1092,16 @@
                             }
                         },
                         "description": "Agendamento nao encontrado."
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Conflito de horario: horario indisponivel para este barbeiro."
                     }
                 }
             }
@@ -1181,7 +1162,8 @@
                         "in": "path",
                         "name": "barber_id",
                         "schema": {
-                            "type": "string"
+                            "type": "string",
+                            "format": "uuid"
                         },
                         "description": "Identificador do barbeiro.",
                         "required": true
@@ -1233,7 +1215,8 @@
                         "in": "path",
                         "name": "barber_id",
                         "schema": {
-                            "type": "string"
+                            "type": "string",
+                            "format": "uuid"
                         },
                         "description": "Identificador do barbeiro.",
                         "required": true
@@ -1288,7 +1271,8 @@
                         "in": "query",
                         "name": "barber_id",
                         "schema": {
-                            "type": "string"
+                            "type": "string",
+                            "format": "uuid"
                         },
                         "description": "ID do barbeiro que executara o servico.",
                         "required": true
@@ -1315,7 +1299,8 @@
                         "in": "query",
                         "name": "service_id",
                         "schema": {
-                            "type": "string"
+                            "type": "string",
+                            "format": "uuid"
                         },
                         "description": "ID do servico desejado.",
                         "required": true
@@ -1426,7 +1411,8 @@
                         "in": "path",
                         "name": "service_id",
                         "schema": {
-                            "type": "string"
+                            "type": "string",
+                            "format": "uuid"
                         },
                         "description": "Identificador do serviço.",
                         "required": true
@@ -1855,7 +1841,7 @@
                             "examples": {
                                 "Resgate": {
                                     "value": {
-                                        "company_slug": "fenix-barbershop",
+                                        "company_slug": "barberflow-centro",
                                         "points": 3,
                                         "description": "Resgate de beneficio no balcao"
                                     }
@@ -1984,7 +1970,8 @@
                         "in": "path",
                         "name": "payment_id",
                         "schema": {
-                            "type": "string"
+                            "type": "string",
+                            "format": "uuid"
                         },
                         "description": "Identificador do pagamento.",
                         "required": true
@@ -2132,6 +2119,26 @@
                             }
                         },
                         "description": "Agendamento nao encontrado."
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Pagamento ja em processamento para este agendamento."
+                    },
+                    "502": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Falha temporaria ao comunicar com o gateway de pagamento."
                     }
                 }
             }
@@ -2953,13 +2960,15 @@
             },
             "PaymentStatusEnum": {
                 "enum": [
+                    "initiated",
                     "pending",
                     "paid",
                     "failed",
-                    "cancelled"
+                    "cancelled",
+                    "expired"
                 ],
                 "type": "string",
-                "description": "* `pending` - Pending\n* `paid` - Paid\n* `failed` - Failed\n* `cancelled` - Cancelled"
+                "description": "* `initiated` - Initiated\n* `pending` - Pending\n* `paid` - Paid\n* `failed` - Failed\n* `cancelled` - Cancelled\n* `expired` - Expired"
             },
             "PaymentWebhook": {
                 "type": "object",
