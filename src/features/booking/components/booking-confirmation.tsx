@@ -57,6 +57,11 @@ export function BookingConfirmation({
         </div>
         <div className="flex flex-wrap gap-3">
           <Button asChild>
+            <Link href={`/${companySlug}/appointments`}>
+              Ver meus agendamentos
+            </Link>
+          </Button>
+          <Button asChild variant="secondary">
             <Link href={`/${companySlug}`}>Voltar para a barbearia</Link>
           </Button>
           <Button variant="outline" onClick={onReset}>
